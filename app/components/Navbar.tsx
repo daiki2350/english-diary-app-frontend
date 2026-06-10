@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { FaLaptopCode, FaTimes, FaBars } from "react-icons/fa";
 import { useState } from "react";
 
@@ -6,6 +6,19 @@ const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false)
     const base = 'transition hover:text-gray-400'
     const active = 'text-gray-200 font-semibold'
+
+    const navigate = useNavigate()
+
+    const handleLogout = async () => {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+        })
+        if(!res.ok) throw new Error("Failed to logout")
+
+        navigate('/login')
+    }
+
     return ( 
         <nav className="bg-orange-500 border-b border-orange-400 shadow-md sticky top-0 z-50 mt-0 mb-2">
             <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -18,6 +31,7 @@ const Navbar = () => {
                     <div className="space-x-4 text-sm text-gray-300">
                         <NavLink to='/' className={({isActive}) => isActive ? active : base}>ホーム</NavLink>
                         <NavLink to='/prevdiaries' className={({isActive}) => isActive ? active : base}>過去の日記</NavLink>
+                        <button onClick={handleLogout} className="hover:text-gray-400">ログアウト</button>
                     </div>
                 </div>
 
