@@ -3,9 +3,10 @@ import Navbar from "~/components/Navbar"
 import { useAuthStore } from "~/stores/auth"
 import { useEffect } from "react"
 import { Navigate } from "react-router";
+import LoadComponent from "~/components/Loading";
 
 const AppLayout = () => {
-  const { token, hydrate, hydrated } = useAuthStore()
+  const { user, hydrate, hydrated } = useAuthStore()
 
     useEffect(() => {
         hydrate()
@@ -13,11 +14,11 @@ const AppLayout = () => {
 
         // 🔴 まだ認証状態が確定していない
     if (!hydrated) {
-        return <div>Loading...</div>
+        return <LoadComponent />
     }
 
         // 🔴 確定後に初めて判定
-    if (!token) {
+    if (!user) {
         return <Navigate to="/login" replace />
     }
   return (

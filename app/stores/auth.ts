@@ -7,31 +7,46 @@ type User = {
 }
 
 type AuthState = {
-  token: string | null
   user: User | null
   hydrated: boolean
-  setAuth: (token: string, user: User) => void
   logout: () => void
   hydrate: () => void
 }
 
+
 export const useAuthStore = create<AuthState>((set) => ({
-  token: null,
   user: null,
   hydrated: false,
 
-  setAuth: (token, user) => {
-    localStorage.setItem("token", token)
-    set({ token, user, hydrated: true })
+  hydrate: async () => {
+    try {
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL}/users/me`,
+      {
+        credentials: "include",
+      }
+    );
+
+    if (!res.ok) {
+      set({ user: null, hydrated: true });
+      return;
+    }
+
+    const user = await res.json();
+
+    set({
+      user,
+      hydrated: true,
+    });
+  } catch {
+    set({ user: null, hydrated: true });
+  }
   },
 
-  hydrate: () => {
-    const token = localStorage.getItem("token")
-    if (token) set({ token, hydrated: true })
-  },
-
-  logout: () => {
-    localStorage.removeItem("token")
-    set({ token: null, user: null })
+  logout: async () => {
+    await fetch(`${import.meta.env.VITE_API_URL}/auth/logout`, {
+      method: 'POST',
+      credentials: 'include',
+    });
   },
 }))

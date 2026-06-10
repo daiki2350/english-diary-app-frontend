@@ -1,27 +1,9 @@
 import { Outlet } from "react-router";
 import Navbar from "~/components/Navbar";
-import { useAuthStore } from "~/stores/auth"
-import { useEffect } from "react"
-import { Navigate } from "react-router";
+
 
 
 const HomeLayout = () => {
-    const { token, hydrate, hydrated } = useAuthStore()
-
-    useEffect(() => {
-        hydrate()
-        console.log(token)
-    }, [hydrate])
-
-        // 🔴 まだ認証状態が確定していない
-    if (!hydrated) {
-        return <div>Loading...</div>
-    }
-
-        // 🔴 確定後に初めて判定
-    if (!token) {
-        return <Navigate to="/login" replace />
-    }
     return ( 
         <>
             <Navbar />
