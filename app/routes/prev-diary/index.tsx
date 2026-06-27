@@ -33,6 +33,7 @@ type PrevDiaries = {
     counter: number,
     isLoading: boolean,
     isError: boolean,
+    errorMsg: string,
     onPrevDiary: () => void,
     onNextDiary: () => void,
 }

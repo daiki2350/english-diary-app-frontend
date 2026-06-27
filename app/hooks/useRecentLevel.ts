@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import getRecentLevels from "~/api/getRecentLevels";
+import { getErrorMessage } from "~/utils/getErrorMessage";
 
 type WeeklyLevel = {
     week: number;
@@ -11,17 +12,19 @@ export default function useRecentLevel() {
     const [loading, setLoading] = useState(true)
     const [weeks, setWeeks] = useState<number[]>([])
     const [levels, setLevels] = useState<(string | null)[]>([])
+    const [isError, setIsError] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
 
     useEffect(() => {
         getRecentLevels()
             .then(data => {
-                console.log("API result:", data)
-                setWeeklyLevel(data)})
+                setWeeklyLevel(data)
+            })
             .catch(err => {
-                console.error("API error:", err)
+                setIsError(true)
+                setErrorMsg(getErrorMessage(err))
             })
             .finally(() => {
-                console.log("finally")
                 setLoading(false)
             })
     }, [])
@@ -38,5 +41,5 @@ export default function useRecentLevel() {
         setLevels(preLevels);
     }, [weeklyLevel]);
 
-    return { weeks, levels, loading}
+    return { weeks, levels, loading, isError, errorMsg }
 }

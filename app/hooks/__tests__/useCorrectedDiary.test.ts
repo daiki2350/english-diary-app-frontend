@@ -1,6 +1,18 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import useCorrectedDiary from "../useCorrectedDiary";
+import { useQueryClient } from "@tanstack/react-query";
+
+const navigateMock = vi.fn()
+const queryClientMock = vi.fn()
+
+vi.mock("react-router", () => ({
+  useNavigate: () => navigateMock,
+}));
+
+vi.mock('@tanstack/react-query', () => ({
+  useQueryClient: () => queryClientMock
+}))
 
 describe("useCorrectedDiary", () => {
   it("returns diffs with original data", () => {

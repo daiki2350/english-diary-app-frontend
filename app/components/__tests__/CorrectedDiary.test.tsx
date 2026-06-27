@@ -27,6 +27,7 @@ const mockDiaryResult = {
     },
   ],
   feedback: "時制に気をつけましょう",
+  handleNavigate: vi.fn()
 };
 
 const mockCorrectedDiary = {

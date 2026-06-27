@@ -9,9 +9,11 @@ import {
   Legend,
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { Link } from 'react-router';
 import LoadComponent from "~/components/Loading";
 import useGrammarIssuesDetail from "~/hooks/useGrammarIssuesDeatail";
 import { useNavigate } from 'react-router';
+import ErrorComponent from './ErrorComponent';
 
 
 ChartJS.register(
@@ -32,11 +34,13 @@ type GrammarIssues = {
     issues: Issue[],
     examples: Record<string, { before: string; after: string; }>,
     isLoading: boolean,
+    isError: Boolean,
+    errorMsg: string,
     onClick: () => void
 }
 
 
-const GrammarIssuesDetailComponent = ({issues, examples, isLoading, onClick}: GrammarIssues) => {
+const GrammarIssuesDetailComponent = ({issues, examples, isLoading, isError, errorMsg, onClick}: GrammarIssues) => {
     if(isLoading) return <LoadComponent />
     
     const options = {
@@ -80,6 +84,9 @@ const GrammarIssuesDetailComponent = ({issues, examples, isLoading, onClick}: Gr
     }
     return ( 
         <div>
+            {isError && (
+                <ErrorComponent errorMsg={errorMsg} />
+            )} 
             <div>
                 <Bar options={options} data={data} />;
             </div>

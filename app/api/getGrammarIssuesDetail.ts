@@ -1,3 +1,5 @@
+import { apiFetch } from "../utils/apiFetch";
+
 type trend = {
     label: string;
     count: number;
@@ -14,14 +16,5 @@ type GrammarIssuesDetailResponse = {
 }
 
 export default async function getGrammarIssuesDetail(): Promise<GrammarIssuesDetailResponse> {
-    try {
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/diaries/recent-grammar-issues-details`,{
-            credentials: 'include',
-        })
-        const data = await res.json()
-        return data
-    }
-    catch(err) {
-        throw new Error('Failed to fetch grammar issues')
-    }
+    return apiFetch<GrammarIssuesDetailResponse>("/diaries/recent-grammar-issues-details")
 }

@@ -1,12 +1,16 @@
 import { useState } from "react";
 import useSubmitDiaryForm from "~/hooks/useSubmitDiaryForm";
 import LoadComponent from "./Loading";
+import { Link } from "react-router";
+import ErrorComponent from "./ErrorComponent";
 
 const DiaryFormComponent = () => {
     const [text, setText] = useState('')
     const [loading, setLoading] = useState(false);
     
-    const { submit } = useSubmitDiaryForm()
+    const { errorMsg, submit } = useSubmitDiaryForm()
+
+    const isError = errorMsg === ''
 
     const wordsCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length
 
@@ -21,7 +25,9 @@ const DiaryFormComponent = () => {
 
     if(loading) return <LoadComponent />
 
-    return ( 
+    if(isError) return <ErrorComponent errorMsg={errorMsg} />
+ 
+    return (
         <div>
             <h2 className='p-6 text-center font-bold text-xl'>
                 日記入力フォーム

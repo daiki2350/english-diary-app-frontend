@@ -1,6 +1,7 @@
 import LoadComponent from "./Loading";
 import { Link } from "react-router";
 import useGrammarDrill from "~/hooks/useGrammarDrill";
+import ErrorComponent from "./ErrorComponent";
 
 type Issue = {
   label: string;
@@ -26,7 +27,7 @@ type Question = {
 
 const GrammarDrillComponent = (grammarIssues: GrammarIssues) => {
     
-    const {currentQuestion, questionLength, userAnswer, correctCounter, reviewMode, isLoading, isFinished, isError, handleAnswer, handleNext, onSaveQuestions} = useGrammarDrill(grammarIssues)
+    const {currentQuestion, questionLength, userAnswer, correctCounter, reviewMode, isLoading, isFinished, isError, errorMsg, handleAnswer, handleNext, onSaveQuestions} = useGrammarDrill(grammarIssues)
 
     if(isLoading) return <LoadComponent />
     
@@ -39,6 +40,11 @@ const GrammarDrillComponent = (grammarIssues: GrammarIssues) => {
             </div>
         </div>
     )
+
+    if(isError) return(
+        <ErrorComponent errorMsg={errorMsg} />
+    )
+    
     return (
         <div className="mx-auto max-w-2xl px-4 py-8">
             {!reviewMode && (

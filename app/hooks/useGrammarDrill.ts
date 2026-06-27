@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import createDrill from "~/api/createDrill";
 import getLevel from "~/api/getDrillLevel";
 import saveQuestions from "~/api/saveQuestions";
+import { getErrorMessage } from "~/utils/getErrorMessage";
 
 type Issue = {
   label: string;
@@ -35,6 +36,7 @@ export default function useGrammarDrill(grammarIssues: GrammarIssues) {
     const [isFinished, setIsFinished] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [isError, setIsError] = useState(false)
+    const [errorMsg, setErrorMsg] = useState("")
 
     const activeQuestions = reviewMode ? savedQuestions : questions;
     const currentQuestion = activeQuestions[counter];
@@ -52,8 +54,9 @@ export default function useGrammarDrill(grammarIssues: GrammarIssues) {
 
                 const questionsRes = await createDrill(grammarIssues.issues, levelRes.drillLevel)
                 setQuestions(questionsRes)
-            } catch {
+            } catch(err) {
                 setIsError(true)
+                setErrorMsg(getErrorMessage(err))
             } finally {
                 setIsLoading(false)
             }
@@ -110,5 +113,5 @@ export default function useGrammarDrill(grammarIssues: GrammarIssues) {
         await saveQuestions(questionsToSaveWithoutId)
     }
 
-    return {currentQuestion, questionLength, userAnswer, correctCounter, reviewMode, isLoading, isFinished, isError, handleAnswer, handleNext, onSaveQuestions}
+    return {currentQuestion, questionLength, userAnswer, correctCounter, reviewMode, isLoading, isFinished, isError, errorMsg, handleAnswer, handleNext, onSaveQuestions}
 }

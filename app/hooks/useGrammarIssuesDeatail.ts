@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import getGrammarIssuesDetail from "~/api/getGrammarIssuesDetail";
+import { getErrorMessage } from "~/utils/getErrorMessage";
 
 type Issue = {
   label: string;
@@ -12,6 +13,8 @@ export default function useGrammarIssuesDetail() {
     const [issues, setIssues] = useState<Issue[]>([])
     const [examples, setExamples] = useState<Record<string, { before: string, after: string }>>({})
     const [isLoading, setIsLoading] = useState(false)
+    const [isError, setIsError] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
 
     const navigate = useNavigate()
 
@@ -21,7 +24,10 @@ export default function useGrammarIssuesDetail() {
             setIssues(data.trends)
             setExamples(data.examples)
         })
-        .catch(() => {throw new Error("Failed to fetch grammar issues")})
+        .catch((err) => {
+            setIsError(true)
+            setErrorMsg(getErrorMessage(err))
+        })
         .finally(() => setIsLoading(false))
     }, [])
 
@@ -29,5 +35,5 @@ export default function useGrammarIssuesDetail() {
         navigate('/grammar-drill', {state: {issues: issues, examples: examples}})
     }
 
-    return { issues, examples, isLoading, onClick }
+    return { issues, examples, isLoading, isError, errorMsg, onClick }
 }

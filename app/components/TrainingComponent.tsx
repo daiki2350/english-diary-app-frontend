@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import LoadComponent from "./Loading";
 import useTraining from "~/hooks/useTraining";
+import ErrorComponent from "./ErrorComponent";
 
 type SavedQuestion = {
     question: string,
@@ -22,10 +23,12 @@ type QuestionToSave = {
 
 const TrainingComponent = () => {
     
-    const {currentQuestion, userAnswer, correctCounter, questionLength, isLoading, isFinished, isEmpty, isError, handleAnswer, handleNext, loadNextPage} = useTraining()
+    const {currentQuestion, userAnswer, correctCounter, questionLength, isLoading, isFinished, isEmpty, isError, errorMsg, handleAnswer, handleNext, loadNextPage} = useTraining()
 
 
     if(isLoading) return <LoadComponent />
+
+    if(isError) return <ErrorComponent errorMsg={errorMsg} />
 
     return (
         <div>

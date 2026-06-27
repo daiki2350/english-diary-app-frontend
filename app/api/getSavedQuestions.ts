@@ -1,3 +1,5 @@
+import { apiFetch } from "../utils/apiFetch"
+
 type savedQuestion = {
     id: string,
     question: string,
@@ -13,11 +15,5 @@ type savedQuestion = {
 }
 
 export default async function getSavedQuestions(page: number): Promise<savedQuestion[]> {
-    const res = await fetch(`${import.meta.env.VITE_API_URL}/saved-wrong-questions/getSavedQuestions?page=${page}`, {
-        credentials: 'include',
-    })
-    if (!res.ok) {
-        throw new Error('Failed to fetch recent weekly levels')
-    }
-    return res.json()
+    return apiFetch<savedQuestion[]>(`/saved-wrong-questions/getSavedQuestions?page=${page}`)
 }

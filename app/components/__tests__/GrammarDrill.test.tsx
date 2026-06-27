@@ -46,6 +46,7 @@ describe('when user has saved questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -75,6 +76,7 @@ describe("when user answer the question", () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -96,6 +98,7 @@ describe("when user answer the question", () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -119,6 +122,7 @@ describe("when user answer the question", () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -140,6 +144,7 @@ describe("when user answer the question", () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -165,6 +170,7 @@ describe("when user answer the question", () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -186,6 +192,7 @@ describe("when user answer the question", () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -210,6 +217,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: handleNext,
             onSaveQuestions: vi.fn()
@@ -231,6 +239,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: handleNext,
             onSaveQuestions: vi.fn()
@@ -256,6 +265,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -275,6 +285,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -294,6 +305,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -318,6 +330,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -337,6 +350,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -356,6 +370,7 @@ describe('when user answer every questions', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             onSaveQuestions: vi.fn()
@@ -380,6 +395,7 @@ describe('when user answer every questions', () => {
         isLoading: false,
         isFinished: true,
         isError: false,
+        errorMsg: '',
         handleAnswer: vi.fn(),
         handleNext: vi.fn(),
         onSaveQuestions,

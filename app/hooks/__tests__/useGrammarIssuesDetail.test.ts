@@ -3,9 +3,15 @@ import { renderHook, waitFor } from "@testing-library/react";
 import getGrammarIssuesDetail from "~/api/getGrammarIssuesDetail";
 import useGrammarIssuesDetail from "../useGrammarIssuesDeatail";
 
+const navigateMock = vi.fn()
+
 vi.mock('~/api/getGrammarIssuesDetail', () => ({
     default: vi.fn()
 }))
+
+vi.mock("react-router", () => ({
+  useNavigate: () => navigateMock,
+}));
 
 describe('useGrammarIssues', () => {
     it('returns grammar issues', async() => {

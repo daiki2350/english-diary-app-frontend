@@ -35,6 +35,7 @@ describe('when user have some questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),
             loadNextPage: vi.fn()
@@ -65,6 +66,7 @@ describe('when user answer a question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             loadNextPage: vi.fn()
@@ -86,6 +88,7 @@ describe('when user answer a question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),
             loadNextPage: vi.fn()
@@ -109,6 +112,7 @@ describe('when user answer a question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: handleAnswer,
             handleNext: vi.fn(),
             loadNextPage: vi.fn()
@@ -130,6 +134,7 @@ describe('when user answer a question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),
             loadNextPage: vi.fn()
@@ -155,6 +160,7 @@ describe('when you finish current questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: vi.fn()
@@ -174,6 +180,7 @@ describe('when you finish current questions', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: vi.fn()
@@ -195,6 +202,7 @@ describe('when you finish current questions', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: vi.fn()
@@ -223,6 +231,7 @@ describe('when there is no more question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: loadNextPage
@@ -242,6 +251,7 @@ describe('when there is no more question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: loadNextPage
@@ -261,6 +271,7 @@ describe('when there is no more question', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: loadNextPage
@@ -284,6 +295,7 @@ describe('when there is no more question', () => {
             isLoading: false,
             isFinished: false,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: handleNext,
             loadNextPage: loadNextPage
@@ -310,6 +322,7 @@ describe('when it is finish mode', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),
             loadNextPage: vi.fn()
@@ -334,6 +347,7 @@ describe('when it is finish mode', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),
             loadNextPage: loadNextPage
@@ -360,6 +374,7 @@ describe('when it is empty mode', () => {
             isLoading: false,
             isFinished: true,
             isError: false,
+            errorMsg: '',
             questionsToSave: [],
             handleAnswer: vi.fn(),
             handleNext: vi.fn(),

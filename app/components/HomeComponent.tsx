@@ -50,7 +50,7 @@ const HomeComponent = (dashboardProp: DashboardProps) => {
     const question = dashboardProp.question === undefined ? "練習問題を解いてあなたの苦手な文法を克服しよう。練習問題はあなたの苦手top5をクリックすると解けるよ!" : null
     return ( 
         <div>
-            <h2 className='font-bold text-xl text-center my-6'>英語日記アプリ</h2>
+            <h2 className='font-bold text-xl text-center my-6'>FluentLoop</h2>
             <div className="grid gap-6 mt-6 sm:grid-cols-3 items-start mb-32">
                 <div className="bg-white border h-full border-gray-200 rounded-lg overflow-hidden shadow-sm transition cursor-pointer hover:shadow-md">
                         <h3 className='p-8 text-center font-semibold'>連続記録</h3>

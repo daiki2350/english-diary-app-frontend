@@ -24,7 +24,7 @@ const Navbar = () => {
             <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
                 <NavLink to='/' className='flex item-center gap-2 text-lg font-bold text-blue-300'>
                     <FaLaptopCode className='text-yellow-400 text-xl pt-2' />
-                    <span className='text-white'>Diary App</span>
+                    <span className='text-white'>FluentLoop</span>
                 </NavLink>
             {/*Desktop Nav */}
                 <div className="hidden md:flex items-center gap-6">

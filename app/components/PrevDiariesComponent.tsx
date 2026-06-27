@@ -3,6 +3,7 @@ import usePrevDiary from "~/hooks/usePrevDiary";
 import LoadComponent from "~/components/Loading";
 import type { ChangeObject } from "diff";
 import useFilteredPrevDiaries from "~/hooks/useFilteredPrevDiaries";
+import ErrorComponent from "./ErrorComponent";
 
 type GrammarIssue = {
   id: string;
@@ -35,6 +36,7 @@ type PrevDiaries = {
     counter: number,
     isLoading: boolean,
     isError: boolean,
+    errorMsg: string,
     onPrevDiary: () => void,
     onNextDiary: () => void,
 }
@@ -63,7 +65,7 @@ const PrevDiariesComponent = (prevDiaries: PrevDiaries) => {
     }
 
     if(prevDiaries.isError) {
-        return <p className="text-center text-lg font-semibold p-4">過去の日記のデータ取得に失敗しました。</p>
+        return <ErrorComponent errorMsg={prevDiaries.errorMsg} />
     }
 
     if(prevDiaries.diaries.length === 0) {

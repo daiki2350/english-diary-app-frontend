@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { diffWords } from "diff";
 import getPrevDiary from "~/api/getPrevDiary";
+import { getErrorMessage } from "~/utils/getErrorMessage";
 
 type GrammarIssue = {
   id: string;
@@ -29,10 +30,10 @@ type Diary = {
 
 export default function usePrevDiary() {
     const [diaries, setDiaries] = useState<Diary[]>([])
-
     const [counter, setCounter] = useState(0)
-    const [isLoading, setIsLoading] = useState(true);
-    const [isError, setIsError] = useState(false);
+    const [isLoading, setIsLoading] = useState(true)
+    const [isError, setIsError] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
 
     const onPrevDiary = () => setCounter(counter+1) //降順だからcounter小さい方が最近
 
@@ -45,7 +46,8 @@ export default function usePrevDiary() {
         const data = await getPrevDiary()
         console.log(data)
         setDiaries(data)
-      } catch {
+      } catch(err) {
+        setErrorMsg(getErrorMessage(err))
         setIsError(true);
       } finally {
         setIsLoading(false);
@@ -66,5 +68,5 @@ export default function usePrevDiary() {
         return diffWords(d.content, d.corrected_content)
     }, [diaries, counter])
 
-    return { diaries, diffs, counter, isLoading, isError, onPrevDiary, onNextDiary }
+    return { diaries, diffs, counter, isLoading, errorMsg, isError, onPrevDiary, onNextDiary }
 }

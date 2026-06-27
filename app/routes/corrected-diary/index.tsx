@@ -33,7 +33,8 @@ type CorrectedDiary = {
     corrected: string,
     diffs: ChangeObject<string>[];
     grammar_issues: GrammarIssue[],
-    feedback: string
+    feedback: string,
+    handleNavigate: () => void
 }
 
 const CorrectedDiary = () => {

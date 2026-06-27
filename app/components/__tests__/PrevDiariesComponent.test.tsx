@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import type { ChangeObject } from "diff";
 import PrevDiariesComponent from "../PrevDiariesComponent";
 import useFilteredPrevDiaries from "~/hooks/useFilteredPrevDiaries";
+import { MemoryRouter } from "react-router";
 
 type GrammarIssue = {
   id: string;
@@ -36,6 +37,7 @@ type PrevDiaries = {
     counter: number,
     isLoading: boolean,
     isError: boolean,
+    errorMsg: string,
     onPrevDiary: () => void,
     onNextDiary: () => void,
 }
@@ -102,6 +104,7 @@ const mockPrevDiariesPage1 = {
   counter: 0,
   isLoading: false,
   isError: false,
+  errorMsg: '',
   onPrevDiary: vi.fn(),
   onNextDiary: vi.fn(),
 };
@@ -112,6 +115,7 @@ const mockPrevDiariesPage2 = {
   counter: 1,
   isLoading: false,
   isError: false,
+  errorMsg: '',
   onPrevDiary: vi.fn(),
   onNextDiary: vi.fn(),
 };
@@ -129,6 +133,7 @@ describe('when user is new', () => {
             counter: 0,
             isLoading: false,
             isError: false,
+            errorMsg: '',
             onPrevDiary: vi.fn(),
             onNextDiary: vi.fn(),
         };
@@ -156,6 +161,7 @@ describe('when it is loading', () => {
             counter: 0,
             isLoading: true,
             isError: false,
+            errorMsg: '',
             onPrevDiary: vi.fn(),
             onNextDiary: vi.fn(),
         };
@@ -183,6 +189,7 @@ describe('when it failed to fetch data', () => {
             counter: 0,
             isLoading: false,
             isError: true,
+            errorMsg: 'エラー',
             onPrevDiary: vi.fn(),
             onNextDiary: vi.fn(),
         };
@@ -195,9 +202,11 @@ describe('when it failed to fetch data', () => {
           onPrevFilteredDiary: vi.fn()
         })
 
-        render(<PrevDiariesComponent {...mockPrevDiariesPage} />)
+        render(<MemoryRouter>
+            <PrevDiariesComponent {...mockPrevDiariesPage} />
+          </MemoryRouter> )
 
-        expect(screen.getByText(/過去の日記のデータ取得に失敗しました。/)).toBeInTheDocument()
+        expect(screen.getByText(/エラー/)).toBeInTheDocument()
     })
 })
 

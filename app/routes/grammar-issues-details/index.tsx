@@ -2,9 +2,9 @@ import GrammarIssuesDetailComponent from "~/components/GrammarIssuesDetailCompon
 import useGrammarIssuesDetail from "~/hooks/useGrammarIssuesDeatail";
 
 const GrammarIssuesDetails = () => {
-    const { issues, examples, isLoading, onClick } = useGrammarIssuesDetail()
+    const { issues, examples, isLoading, isError, errorMsg, onClick } = useGrammarIssuesDetail()
     return ( 
-        <GrammarIssuesDetailComponent issues={issues} examples={examples} isLoading={isLoading} onClick={onClick}/>
+        <GrammarIssuesDetailComponent issues={issues} examples={examples} isLoading={isLoading} isError={isError} errorMsg={errorMsg} onClick={onClick}/>
      );
 }
  

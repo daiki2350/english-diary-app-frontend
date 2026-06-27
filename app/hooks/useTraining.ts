@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import getSavedQuestions from "~/api/getSavedQuestions";
 import updateSavedQuestions from "~/api/updateSavedQuestions";
+import { getErrorMessage } from "~/utils/getErrorMessage";
 
 type SavedQuestion = {
     id: string,
@@ -31,6 +32,7 @@ export default function useTraining() {
     const [isFinished, setIsFinished] = useState(false)
     const [isEmpty, setIsEmpty] = useState(false)
     const [isError, setIsError] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
     const [page, setPage] = useState(1)
     const hasUpdatedRef = useRef(false)
 
@@ -52,8 +54,9 @@ export default function useTraining() {
             setSavedQuestions(questions)
             console.log(savedQuestions)
             setIsEmpty(false)
-        } catch {
+        } catch(err) {
             setIsError(true)
+            setErrorMsg(getErrorMessage(err))
         } finally {
             setLoading(false)
         }
@@ -74,12 +77,13 @@ export default function useTraining() {
         if (hasUpdatedRef.current) return;
 
         hasUpdatedRef.current = true;
-        
+
         const update = async () => {
             try {
                 await updateSavedQuestions(questionsToSave);
-            } catch {
+            } catch(err) {
                 setIsError(true);
+                setErrorMsg(getErrorMessage(err))
             }
         };
         update();
@@ -125,5 +129,5 @@ export default function useTraining() {
         setPage((prev) => prev + 1)
     }
     
-    return {currentQuestion, userAnswer, correctCounter, questionsToSave, questionLength, isLoading, isFinished, isEmpty, isError, handleAnswer, handleNext, loadNextPage}
+    return {currentQuestion, userAnswer, correctCounter, questionsToSave, questionLength, isLoading, isFinished, isEmpty, isError, errorMsg, handleAnswer, handleNext, loadNextPage}
 }

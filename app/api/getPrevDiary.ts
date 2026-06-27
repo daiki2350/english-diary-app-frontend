@@ -1,3 +1,5 @@
+import { apiFetch } from "../utils/apiFetch";
+
 type GrammarIssue = {
   id: string;
   type: string;
@@ -26,11 +28,5 @@ type Diary = {
 
 
 export default async function getPrevDiary(): Promise<Diary[]> {
-    const res = await fetch(`${import.meta.env.VITE_API_URL}/diaries/getDiaries`, {
-        credentials: 'include',
-    })
-    const data = await res.json()
-    console.log(data)
-
-    return data
+    return apiFetch<Diary[]>('/diaries/getDiaries')
 }

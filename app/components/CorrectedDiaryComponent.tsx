@@ -32,7 +32,8 @@ type CorrectedDiary = {
     corrected: string,
     diffs: DiffPart[],
     grammar_issues: GrammarIssue[],
-    feedback: string
+    feedback: string,
+    handleNavigate: () => void
 }
 
 
@@ -87,6 +88,9 @@ const CorrectedDiaryComponent = (result: CorrectedDiary) => {
             <div>
                 <h3 className="text-center font-semibold p-4">フィードバック</h3>
                  <p className="text-center border border-gray-200 p-2">{result.feedback}</p>
+            </div>
+            <div className="flex justify-center">
+                <button className="bg-orange-400 text-white rounded cursor-pointer px-8 py-4 m-4 hover:bg-orange-500" onClick={result.handleNavigate}>ホームへ</button>
             </div>
         </div>
      );

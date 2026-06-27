@@ -38,7 +38,7 @@ describe('renders the graph properly', () => {
         
         const onClick = vi.fn()
 
-        render(<GrammarIssuesDetailComponent issues={issues} examples={examples} isLoading={false} onClick={onClick}/>)
+        render(<GrammarIssuesDetailComponent issues={issues} examples={examples} isLoading={false} isError={false} errorMsg="" onClick={onClick}/>)
 
         const chart = await screen.findByTestId('bar-chart')
         expect(chart).toBeInTheDocument()
@@ -57,8 +57,8 @@ describe('renders the graph properly', () => {
         const issues: Issue[] = []
         const examples: Record<string, { before: string; after: string; }> = {}
         const onClick = vi.fn()
-        
-        render(<GrammarIssuesDetailComponent issues={issues} examples={examples} isLoading={false} onClick={onClick}/>)
+
+        render(<GrammarIssuesDetailComponent issues={issues} examples={examples} isLoading={false} isError={false} errorMsg="" onClick={onClick}/>)
 
         const chart = await screen.findByTestId('bar-chart')
         expect(chart).toBeInTheDocument()

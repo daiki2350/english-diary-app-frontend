@@ -1,7 +1,7 @@
-import { useLocation } from "react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { diffWords, type ChangeObject } from "diff";
+import { useNavigate } from "react-router";
 import { useMemo } from "react";
-import LoadComponent from "~/components/Loading";
 
 
 type GrammarIssue = {
@@ -27,14 +27,27 @@ type DiaryResult = {
 }
 
 export default function useCorrectedDiary(data: DiaryResult) {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
   console.log(data)
   const diffs = useMemo(
     () => diffWords(data.original, data.corrected),
     [data.original, data.corrected]
   );
 
+  const handleNavigate = () => {
+        queryClient.invalidateQueries({ queryKey: ["grammarIssues"] })
+        queryClient.invalidateQueries({ queryKey: ["lastDiary"] })
+        queryClient.invalidateQueries({ queryKey: ["monthlyWords"] })
+        queryClient.invalidateQueries({ queryKey: ["weeklyLevel"] })
+        queryClient.invalidateQueries({ queryKey: ["streak"] })
+
+        navigate("/")
+    }
+
   return {
     ...data,
     diffs,
+    handleNavigate
   };
 }

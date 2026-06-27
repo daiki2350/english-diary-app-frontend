@@ -86,9 +86,11 @@ describe('when users call submit function', () => {
 
         const { result } = renderHook(() => useSubmitDiaryForm());
 
-        await expect(
-        result.current.submit("I go to work yesterday", 6)
-        ).rejects.toThrow("Failed to submit data");
+        await act(async () => {
+            await result.current.submit("I go to work yesterday", 6)
+        })
+
+        expect(result.current.errorMsg).toBe("API failed")
 
         expect(navigateMock).not.toHaveBeenCalled();
     });
